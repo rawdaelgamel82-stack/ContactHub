@@ -1,0 +1,609 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+body {
+  margin: 0;
+  font-family: "Inter", sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  background-image: linear-gradient(
+    to right,
+    rgb(248, 250, 252),
+    rgb(239, 246, 253)
+  );
+}
+
+a,
+span {
+  display: inline-block;
+  text-decoration: none;
+}
+img {
+  max-width: 100%;
+  display: block;
+}
+ul {
+  list-style: none;
+}
+header {
+  z-index: 111;
+}
+#navbar {
+  border-bottom: 1px solid rgb(241, 242, 245);
+  background-color: rgb(253, 253, 254, 0.95);
+}
+#navbar .text h1 {
+  font-size: 20px;
+  font-weight: 800;
+}
+#navbar .text h1 span {
+  color: rgb(127, 34, 254);
+}
+#navbar .text p {
+  font-size: 13px;
+  color: rgb(106, 114, 130);
+  display: none;
+}
+#navbar .navbar-brand i {
+  width: 45px;
+  height: 45px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 13px;
+  font-size: 20px;
+  color: white;
+  background-image: linear-gradient(
+    to right,
+    rgb(121, 39, 252),
+    rgb(86, 56, 248)
+  );
+}
+
+#navbar ul .image {
+  width: 40px;
+  height: 40px;
+}
+#navbar ul .image img {
+  border-radius: 13px;
+}
+#navbar ul .icon,
+#navbar span i {
+  color: rgb(111, 117, 131);
+  font-size: 15px;
+  transition: color 0.3s;
+  width: 35px;
+  height: 35px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 12px;
+  background-color: transparent;
+  display: none;
+}
+#navbar span .icon {
+  font-size: 25px;
+}
+
+#navbar ul li:hover .icon,
+#navbar span .icon:hover {
+  color: var(--main-color);
+  background-color: rgb(243, 244, 246);
+}
+#navbar ul button {
+  background-image: linear-gradient(
+    to right,
+    rgb(125, 36, 254),
+    rgb(86, 56, 248)
+  );
+  color: white;
+  font-size: 14px;
+  font-weight: 600;
+  transition: all 0.3s;
+}
+#navbar ul button i {
+  color: white;
+  font-size: 12px;
+  margin-right: 5px;
+}
+#navbar ul button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0px 5px 10px rgb(216, 196, 255);
+}
+.contact {
+  display: none;
+}
+main .three-cards .cards {
+  width: 48%;
+  border: 2px solid rgb(242, 241, 241);
+  transition: all 0.3s;
+}
+main .three-cards .cards p {
+  font-size: 13px;
+  color: rgb(106, 114, 130);
+}
+main .three-cards .cards h2 {
+  font-size: 25px;
+  font-weight: 700;
+}
+main .three-cards .cards i {
+  width: 45px;
+  height: 45px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 13px;
+  font-size: 20px;
+  color: white;
+}
+main .three-cards .cards:nth-child(1) i {
+  background-image: linear-gradient(
+    to right,
+    rgb(40, 123, 255),
+    rgb(23, 97, 252)
+  );
+}
+main .three-cards .cards:nth-child(2) i {
+  background-image: linear-gradient(
+    to right,
+    rgb(255, 178, 0),
+    rgb(255, 114, 0)
+  );
+}
+main .three-cards .cards:nth-child(3) i {
+  background-image: linear-gradient(
+    to right,
+    rgb(253, 28, 81),
+    rgb(234, 0, 27)
+  );
+}
+main .kalam h2 {
+  font-weight: 700;
+}
+main .kalam p {
+  font-size: 13px;
+  font-weight: 500;
+  color: rgb(153, 161, 175);
+}
+main .three-cards .cards:hover {
+  transform: translateY(-1px);
+  box-shadow: 0px 5px 10px rgb(220, 224, 227);
+}
+main .input-group {
+  border: 1px solid rgb(229, 231, 235);
+  margin-bottom: 20px;
+}
+main .input-group:has(#searchBar:focus) {
+  outline: none !important;
+  border: none !important;
+  box-shadow:
+    0px 0px 2px rgb(144, 85, 255),
+    0px 0px 7px rgb(225, 213, 254);
+}
+main .no-found i {
+  width: 80px;
+  height: 80px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 13px;
+  font-size: 30px;
+  color: rgb(209, 213, 220);
+  background-color: rgb(243, 244, 246);
+}
+main .no-found h2 {
+  color: rgb(106, 114, 130);
+  font-size: 16px;
+  font-weight: 500;
+}
+main .no-found p {
+  color: rgb(153, 161, 175);
+  font-size: 16px;
+  font-weight: 400;
+  margin-bottom: 80px;
+}
+#searchBar:focus {
+  outline: none !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+#searchBar::placeholder,
+main .input-group span i {
+  color: rgb(187, 188, 190);
+}
+main .two-cards .top i {
+  width: 40px;
+  height: 40px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 13px;
+  font-size: 20px;
+  color: white;
+  background-image: linear-gradient(
+    to right,
+    rgb(255, 178, 0),
+    rgb(255, 114, 0)
+  );
+}
+main .two-cards .twoo .top i {
+  background-image: linear-gradient(
+    to right,
+    rgb(253, 28, 81),
+    rgb(234, 0, 27)
+  );
+}
+main .two-cards .top h2 {
+  font-size: 13px;
+  font-weight: 600;
+}
+main .two-cards .top p {
+  font-size: 13px;
+  color: rgb(152, 154, 165);
+}
+main .two-cards .top {
+  background-color: rgb(255, 249, 236);
+}
+main .two-cards .twoo .top {
+  background-color: rgb(254, 241, 242);
+}
+main .two-cards .botton {
+  padding-block: 30px;
+  color: rgb(152, 154, 165);
+}
+main .two-cards .onee {
+  border: 2px solid rgb(241, 241, 241);
+}
+.add .head h2 {
+  font-size: 20px;
+  font-weight: 700;
+}
+.add .head i {
+  color: rgb(148, 153, 161);
+  font-size: 13px;
+  width: 30px;
+  height: 30px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 10px;
+}
+.add .head i:hover {
+  background-color: rgb(243, 244, 246);
+  color: rgb(120, 125, 133);
+}
+.add .head {
+  margin-bottom: 20px;
+}
+.add .profile button {
+  color: rgb(106, 114, 130);
+}
+.add .profile button:hover {
+  background-color: rgb(229, 231, 235);
+}
+.add .profile .fa-user {
+  width: 80px;
+  height: 80px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 50%;
+  font-size: 30px;
+  color: white;
+  background-image: linear-gradient(
+    to right,
+    rgb(40, 123, 255),
+    rgb(23, 97, 252)
+  );
+}
+form {
+  margin-top: 15px;
+}
+
+textarea {
+  resize: none;
+  overflow: hidden;
+}
+input:focus,
+select:focus,
+textarea:focus {
+  box-shadow:
+    0 0 0 1px rgb(151, 47, 236),
+    0 0 0 3px rgb(205, 165, 250);
+  outline: none;
+}
+form input,
+form select,
+form textarea {
+  border: 1px solid rgb(225, 223, 223);
+  margin-bottom: 15px;
+}
+form label {
+  font-size: 14px;
+  font-weight: 500;
+}
+
+form .checkk label {
+  font-size: 15px;
+}
+form span {
+  color: red;
+}
+.wheynot label {
+  font-size: 14px;
+  font-weight: 400;
+  color: rgb(78, 77, 77);
+}
+.wheynot:hover label {
+  color: black;
+}
+.wheynot:hover input {
+  color: rgb(0, 89, 159);
+}
+.wheynot input {
+  /* لو عاوزه اغير لون ال check box */
+  accent-color: var(--main-color);
+  box-shadow: none;
+  width: 20px;
+  height: 20px;
+}
+.wheynot label i {
+  color: rgb(255, 185, 0);
+}
+.wheynot label .fa-heart-pulse {
+  color: rgb(255, 0, 0);
+}
+input::placeholder,
+select::placeholder,
+textarea::placeholder {
+  font-size: 13px;
+}
+form .save {
+  background-color: rgb(119, 40, 252);
+  color: white;
+  font-weight: 600;
+  font-size: 15px;
+}
+form .save:hover {
+  box-shadow: 0px 3px 10px rgb(180, 154, 249);
+}
+form .save i {
+  font-size: 13px;
+}
+form .cancel {
+  font-weight: 600;
+  font-size: 15px;
+}
+form .cancel:hover {
+  background-color: rgb(229, 231, 235);
+}
+main .person-card .liter {
+  width: 60px;
+  height: 60px;
+  border-radius: 12px;
+
+  color: white;
+  font-size: 20px;
+  font-weight: 600;
+}
+.fav-item .liter {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+
+  color: white;
+  font-size: 15px;
+  font-weight: 600;
+}
+main .personn div:nth-child(odd) .liter,
+.fav-item.odd-card .liter {
+  background-image: linear-gradient(
+    to right,
+    rgb(0, 176, 223),
+    rgb(71, 128, 252)
+  );
+}
+main .personn div:nth-child(even) .liter,
+.fav-item.even-card .liter {
+  background-image: linear-gradient(
+    to right,
+    rgb(101, 90, 255),
+    rgb(124, 45, 254)
+  );
+}
+main .person-card .text h2 {
+  font-size: 18px;
+  font-weight: 700;
+}
+.fav-item .text h2 {
+  font-size: 13px;
+  font-weight: 700;
+  color: black;
+}
+.fav-item .text p {
+  font-size: 13px;
+}
+main .person-card i,
+.fav-item i {
+  font-size: 11px;
+  width: 30px;
+  height: 30px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 8px;
+}
+main .person-card .footer i {
+  font-size: 15px;
+  width: 35px;
+  height: 35px;
+  transition: 0.3s;
+}
+main .person-card .text i,
+.fav-item i {
+  color: rgb(21, 93, 252);
+  background-color: rgb(219, 234, 254);
+}
+main .person-card .main .email i,
+main .person-card .footer .fa-envelope:hover {
+  color: rgb(127, 34, 254);
+  background-color: rgb(237, 233, 254);
+}
+main .person-card .footer .fa-envelope {
+  color: rgb(127, 34, 254);
+  background-color: rgb(244, 243, 250);
+}
+main .person-card .main .location i,
+main .person-card .footer .fa-phone:hover {
+  color: rgb(0, 153, 102);
+  background-color: rgb(208, 250, 229);
+}
+main .person-card .footer .fa-phone {
+  color: rgb(0, 153, 102);
+  background-color: rgb(239, 252, 246);
+}
+main .person-card .text p {
+  font-size: 16px;
+  color: rgb(106, 114, 130);
+}
+main .person-card .main .em-loc p {
+  color: rgb(74, 85, 101);
+  font-size: 15px;
+}
+main .person-card .main {
+  border-bottom: solid 1px rgb(243, 244, 246);
+  padding-bottom: 15px;
+}
+main .person-card .footer {
+  background-color: rgb(249, 249, 250);
+  padding-block: 10px;
+}
+main .person-card .footer .lefft i {
+  color: rgb(106, 114, 130);
+}
+main .person-card .main .group {
+  padding-inline: 8px;
+  color: rgb(0, 153, 102);
+  background-color: rgb(208, 250, 229);
+  border-radius: 8px;
+  display: inline-block !important;
+  font-size: 15px;
+}
+main .person-card .footer .lefft i:nth-child(1):hover {
+  color: rgb(255, 185, 0);
+  background-color: rgb(243, 244, 246);
+}
+main .person-card .footer .lefft i:nth-child(2):hover {
+  color: rgb(255, 32, 86);
+  background-color: rgb(243, 244, 246);
+}
+main .person-card .footer .lefft i:nth-child(3):hover {
+  color: rgb(79, 57, 246);
+  background-color: rgb(238, 242, 255);
+}
+main .person-card .footer .lefft i:nth-child(4):hover {
+  color: rgb(236, 0, 63);
+  background-color: rgb(255, 241, 242);
+}
+main .person-card {
+  border: 1px solid rgb(229, 231, 235);
+  transition: all 0.3s;
+}
+main .person-card:hover {
+  box-shadow: 5px 5px 10px rgb(211, 210, 210);
+}
+@media (min-width: 992px) {
+  .contact {
+    display: inline-block;
+  }
+  #navbar ul .icon {
+    display: flex;
+  }
+  #navbar .text p {
+    display: inline;
+  }
+  #navbar .text h1 {
+    font-size: 25px;
+    font-weight: 800;
+  }
+  main .three-cards .cards {
+    width: 32%;
+  }
+  .divaya {
+    width: 73%;
+  }
+  .two-cards {
+    width: 25%;
+  }
+}
+/* علشان اشيل البوردر بتاع مسدج المسح والزرار يفضل احمر */
+.swal2-styled:focus {
+  box-shadow: none !important;
+  outline: none !important;
+}
+
+.swal2-confirm:focus {
+  box-shadow: none !important;
+}
+.swal2-confirm {
+  background-color: #d33 !important;
+}
+.swal2-container {
+  z-index: 10000 !important;
+}
+.add {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(5px);
+  z-index: 9999;
+  align-items: center;
+  justify-content: center;
+}
+.add.show {
+  display: flex !important;
+}
+.add .layerr {
+  width: 90%;
+  max-width: 500px;
+  max-height: 85vh;
+  overflow-y: auto;
+  &::-webkit-scrollbar {
+    display: none !important;
+  }
+}
+.footer .lefft .fa-star.fa-solid {
+  color: orange;
+}
+.badg {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  font-size: 10px;
+  color: white;
+  border: 2px solid #fff;
+  z-index: 2;
+}
+.badgStar {
+  top: -4px;
+  right: -4px;
+  background-color: #ffc107;
+}
+.badgheart {
+  top: -4px;
+  left: -4px;
+  background-color: red;
+}
+.two-cards {
+  position: sticky;
+  top: 100px;
+  align-self: flex-start;
+}

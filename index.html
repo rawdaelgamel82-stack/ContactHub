@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ContactHub</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+      integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB"
+      crossorigin="anonymous"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/@sweetalert2/theme-bootstrap-4/bootstrap-4.min.css"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <header class="sticky-top">
+      <nav id="navbar" class="d-flex navbar-expand-lg p-lg-3 p-2 mb-3">
+        <div
+          class="container-fluid d-flex justify-content-between align-items-center"
+        >
+          <a class="navbar-brand d-flex align-items-center gap-2" href="#">
+            <i class="fa-solid fa-address-book"></i>
+            <div class="text">
+              <h1 class="mb-0">Contact <span>Hub</span></h1>
+              <p class="mb-0">Smart Contact Manager</p>
+            </div>
+          </a>
+
+          <div id="navbarSupportedContent">
+            <ul
+              class="ms-auto d-flex align-content-lg-center gap-1 gap-lg-2 justify-content-start mt-1"
+            >
+              <li class="nav-item">
+                <button
+                  onclick="openForm()"
+                  class="border-0 rounded-3 py-2 px-3 d-flex align-items-center gap-2"
+                >
+                  <i class="fa-solid fa-plus"></i>Add
+                  <span class="contact">Contact</span>
+                </button>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link d-flex gap-2 align-items-center" href="#"
+                  ><i class="fa-solid fa-bell icon"></i>
+                </a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link d-flex gap-2 align-items-center" href="#"
+                  ><i class="fa-solid fa-gear icon"></i>
+                </a>
+              </li>
+              <li class="nav-item d-flex gap-2 align-items-center">
+                <div class="image">
+                  <img src="./images/avatar-4 (1).jpg" alt="person" />
+                </div>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </nav>
+    </header>
+    <main class="p-3">
+      <div class="three-cards d-flex flex-wrap gap-3 mb-4">
+        <div
+          class="cards p-3 rounded-4 bg-white d-flex flex-row gap-3 align-items-center"
+        >
+          <i class="fa-solid fa-users"></i>
+          <div class="text">
+            <p class="mb-0">Total</p>
+            <h2 class="mb-0">0</h2>
+          </div>
+        </div>
+        <div
+          class="cards p-3 rounded-4 bg-white d-flex flex-row gap-3 align-items-center"
+        >
+          <i class="fa-solid fa-star"></i>
+          <div class="text">
+            <p class="mb-0">Favorites</p>
+            <h2 class="mb-0">0</h2>
+          </div>
+        </div>
+        <div
+          class="cards p-3 rounded-4 bg-white d-flex flex-row gap-3 align-items-center"
+        >
+          <i class="fa-solid fa-heart-pulse"></i>
+          <div class="text">
+            <p class="mb-0">Emergency</p>
+            <h2 class="mb-0">0</h2>
+          </div>
+        </div>
+      </div>
+      <div class="place d-lg-flex gap-4 p-3">
+        <div class="divaya">
+          <div class="kalam">
+            <h2>All Contacts</h2>
+            <p>Manage and organize your 1 contacts</p>
+          </div>
+          <div class="input-group rounded-4 bg-white">
+            <span class="input-group-text border-0 pe-0 bg-white">
+              <i class="fa-solid fa-magnifying-glass"></i>
+            </span>
+            <input
+              type="text"
+              id="searchBar"
+              class="form-control py-3 ps-2 border-0"
+              placeholder=" Search by name, phone, or email..."
+              oninput="Search()"
+            />
+          </div>
+          <div class="personn row g-2" id="row"></div>
+          <div
+            id="noContact"
+            class="no-found d-flex flex-column justify-content-center align-items-center text-center gap-3"
+          >
+            <i class="fa-solid fa-address-book"></i>
+            <div class="text">
+              <h2>No contacts found</h2>
+              <p>Click "Add Contact" to get started</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="two-cards d-flex flex-column gap-3">
+          <div class="onee rounded-4 bg-white">
+            <div class="top rounded-top-4 p-3 d-flex gap-2 align-items-center">
+              <i class="fa-solid fa-star"></i>
+              <div class="text">
+                <h2 class="mb-0">Favorites</h2>
+                <p class="mb-0">Quick access</p>
+              </div>
+            </div>
+            <div class="botton text-center" id="favoriteContainer">
+              <p>No favorites yet</p>
+            </div>
+          </div>
+          <div class="onee twoo rounded-4 bg-white">
+            <div class="top rounded-top-4 p-3 d-flex gap-2 align-items-center">
+              <i class="fa-solid fa-heart-pulse"></i>
+              <div class="text">
+                <h2 class="mb-0">Emergency</h2>
+                <p class="mb-0">Urgent contacts</p>
+              </div>
+            </div>
+            <div class="botton text-center" id="emergencyContainer">
+              <p>No emergency contacts</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+    <div class="add" id="addModel">
+      <div class="layerr bg-white rounded-4">
+        <div
+          class="head bg-white p-4 mt-0 sticky-top z-3 container-fluid d-flex align-items-center justify-content-between"
+        >
+          <h2>Add New Contact</h2>
+          <i class="fa-solid fa-x" onclick="closeForm()"></i>
+        </div>
+        <div class="profile d-flex flex-column gap-3 align-items-center">
+          <i class="fa-solid fa-user"></i>
+          <label
+            for="personImage"
+            class="d-flex align-items-center gap-2 border-0 rounded-3 px-2 py-2 bg-light"
+            style="cursor: pointer"
+          >
+            <i class="fa-solid fa-camera"></i>
+            <p class="mb-0">Change Photo</p>
+          </label>
+          <input type="file" id="personImage" accept="image/*" class="d-none" />
+        </div>
+        <form action="" class="p-4">
+          <div class="name row">
+            <div class="input-content d-flex flex-column gap-1">
+              <label for="fname">Full Name <span>*</span></label>
+              <input
+                class="p-2 rounded-3"
+                type="text"
+                placeholder="
+Enter full name
+"
+                id="personName"
+              />
+              <p id="namePatternError" class="invalid-feedback">
+                Name must be between 3 and 20 characters!
+              </p>
+            </div>
+          </div>
+          <div class="input-content d-flex flex-column gap-1">
+            <label for="tele">Phone Number<span>*</span></label>
+            <input
+              class="p-2 rounded-3"
+              type="tel"
+              placeholder="
+
+e.g., 01012345678
+
+"
+              id="personPhone"
+            />
+            <div id="phonePatternError" class="invalid-feedback">
+              Please enter a valid Egyptian phone number
+            </div>
+          </div>
+          <div class="input-content d-flex flex-column gap-1">
+            <label for="email">Email Address </label>
+            <input
+              class="p-2 rounded-3"
+              type="email"
+              placeholder="
+
+name@example.com
+
+"
+              id="personEmail"
+            />
+            <div id="emailPatternError" class="invalid-feedback">
+              Please enter a valid email address
+            </div>
+          </div>
+
+          <div class="input-content d-flex flex-column gap-1">
+            <label for="lname">Address</label>
+            <input
+              class="p-2 rounded-3"
+              type="text"
+              placeholder="
+Enter address
+"
+              id="personAddress"
+            />
+          </div>
+          <div class="input-content d-flex flex-column gap-1">
+            <label for="service">Group</label>
+            <select class="p-2 rounded-3" type="tel" id="personGroup">
+              <option value="select">Select a group</option>
+              <option value="buying">Family</option>
+              <option value="selling">Friends</option>
+              <option value="renting">Work</option>
+              <option value="invest">School</option>
+              <option value="state">Other</option>
+            </select>
+          </div>
+          <div class="input-content d-flex flex-column gap-1">
+            <label for="tele">Notes </label>
+            <textarea
+              class="p-2 rounded-3"
+              type="message"
+              cols="5"
+              rows="2"
+              placeholder="Add notes about this contact"
+              id="personNot"
+            ></textarea>
+          </div>
+          <div class="two-check d-flex">
+            <div
+              id="check-card1"
+              class="input-content wheynot checkk d-flex align-items-center gap-1 p-4"
+            >
+              <input class="rounded-3 me-2" type="checkbox" id="fav" />
+              <label for="check" class="d-flex gap-2 align-items-center mb-3">
+                <i class="fa-solid fa-star"></i>
+                <p class="mb-0">Favorite</p></label
+              >
+            </div>
+            <div
+              id="check-card2"
+              class="input-content wheynot checkk d-flex align-items-center gap-1 p-4"
+            >
+              <input class="rounded-3 me-2" type="checkbox" id="imerg" />
+              <label for="check" class="d-flex gap-2 align-items-center mb-3">
+                <i class="fa-solid fa-heart-pulse"></i>
+                <p class="mb-0">Emergency</p></label
+              >
+            </div>
+          </div>
+
+          <button
+            onclick="main(event)"
+            id="messag1"
+            class="w-100 save rounded-4 d-flex gap-2 border-0 justify-content-center mb-2 py-2"
+          >
+            <i class="fa-solid fa-check mt-1"></i>
+            <p class="mb-0">Save Contact</p>
+          </button>
+          <button
+            onclick="closeForm()"
+            id="messag2"
+            class="w-100 cancel rounded-4 d-flex py-2 border-0 justify-content-center"
+          >
+            <p class="mb-0">Cancel</p>
+          </button>
+        </form>
+      </div>
+    </div>
+    <!-- ▶️✔ -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+      integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+      crossorigin="anonymous"
+    ></script>
+    <script src="js/index.js"></script>
+  </body>
+</html>
